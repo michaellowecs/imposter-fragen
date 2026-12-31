@@ -1,0 +1,132 @@
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Fragen-Imposter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39265c,transparent 65%),#110f1b;color:#faf7ff;font:16px system-ui;min-height:100vh}main{width:min(100%,510px);margin:auto;padding:24px 18px 45px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{letter-spacing:3px;font-size:13px;font-weight:900;color:#d0ff62}button,input,select{font:inherit;color:inherit;background:#342e48;border:1px solid #514665;border-radius:14px;padding:13px;min-width:0}button{cursor:pointer;font-weight:750}button:hover{filter:brightness(1.2)}button:active{transform:scale(.97)}button:disabled{opacity:.35}header button{font-size:14px;padding:9px 14px}section,dialog{background:#211d30;border:1px solid #483d60;border-radius:26px;padding:22px;color:white;box-shadow:0 20px 55px #0003}dialog{width:min(90%,430px);line-height:1.6}dialog::backdrop{background:#080612db}h1,h2,p{text-align:center;overflow-wrap:anywhere}h1{font:1000 italic 55px/1 system-ui;letter-spacing:-3px;margin:-15px 0 27px;transform:rotate(-4deg);text-shadow:0 5px #7048b6}h2{font-size:29px;line-height:1.15;margin:16px 0}p{color:#ccc4dd;line-height:1.5}svg{display:block;margin:12px auto 0;width:210px}b,small{color:#d0ff62}small{display:block;text-align:center;letter-spacing:2px;font-weight:800}.go{background:#cefa65;color:#171324;border:none;box-shadow:0 4px #80a538;width:100%;margin-top:18px;font-size:18px;padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 20px}input{width:100%;background:#181524}input::placeholder{color:#ada4c2}select{width:100%;margin-top:9px}strong{font-size:18px}.row button{width:42px;padding:6px;font-size:21px}.card{text-align:center;padding:36px 16px;background:linear-gradient(145deg,#493578,#282039);border-radius:18px;margin:18px 0;overflow-wrap:anywhere}.card h2{font-size:36px}.ghost{background:none;border:0;color:#b5abc9;width:100%;margin-top:14px}.vote{width:100%;margin-top:9px;overflow-wrap:anywhere}li{margin-bottom:10px}
+.vote[aria-pressed=true]{background:#cefa65;color:#171324}.vote[aria-pressed=true]::before{content:"✓ "} .row strong{flex:1} .row{gap:8px} @media(max-width:360px){section{padding:14px}.row strong{font-size:16px}}.answer{padding:12px 14px;background:#342e48;margin:8px 0;border-radius:14px;overflow-wrap:anywhere}h1{font-size:clamp(38px,11vw,52px)}body:has(#answer) svg{display:none}body:has(#answer) h1{margin-top:12px}</style>
+<main><header>◈ IMPOSTER<button onclick="rules.showModal()">?　Regeln</button></header>
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<circle cx="120" cy="84" r="66" fill="#9766ff"/><path fill="#cefa65" d="M31 33l4 14 14 4-14 4-4 14-4-14-14-4 14-4zm168 54 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+<g transform="rotate(-8 120 80)" stroke="#100e1b" stroke-width="6" stroke-linejoin="round"><path fill="#332653" d="M51 137l31-17-16-25 106 2-15 23 33 17z"/><rect x="70" y="49" width="100" height="81" rx="38" fill="#141120"/><path fill="white" d="M79 81l34 9q-30 27-34-9m82 0-34 9q30 27 34-9"/><path fill="#544080" d="M73 60L90 16q4-7 30 4 26-11 30-4l17 44z"/><path fill="#cefa65" d="M78 44q42 9 84 0l5 16H73z"/><ellipse cx="120" cy="64" rx="77" ry="10" fill="#48346e"/></g><text x="186" y="61" fill="#cefa65" font-size="50" font-weight="1000" transform="rotate(14 186 61)">?</text></svg>
+<h1>FRAGEN<b>?</b></h1><section id="game"></section></main>
+<dialog id="rules"><strong>So spielt ihr</strong><ol><li>Gebt das Handy reihum und beantwortet eure Frage heimlich mit einer kurzen Antwort.</li><li>Die Imposter bekommen eine leicht andere Frage. Niemand sieht seine Rolle.</li><li>Deckt die Hauptfrage und alle Antworten auf. Erklärt reihum, warum eure Antwort passt. Hakt nach, wenn euch etwas seltsam vorkommt!</li><li>Diskutiert und stimmt geheim ab. Wählt jeweils so viele Verdächtige, wie es Imposter gibt. Die Gruppe gewinnt, wenn jeder Imposter mehr Stimmen hat als alle Unschuldigen einzeln. Sonst gewinnen die Imposter.</li></ol><button class="go" onclick="rules.close()">Verstanden</button></dialog>
+<script>
+const questions={
+Alltag:[
+['Was vergisst du oft beim Verlassen der Wohnung?','Was suchst du morgens am längsten?'],
+['Was machst du zuerst nach dem Aufstehen?','Was machst du zuletzt vor dem Schlafengehen?'],
+['Was schiebst du am Wochenende gerne auf?','Was erledigst du kurz bevor Besuch kommt?'],
+['Was würdest du bei einem Stromausfall zuerst holen?','Was würdest du für eine Nacht im Zelt einpacken?'],
+['Was kaufst du oft, obwohl du es schon hast?','Was leihst du dir am ehesten bei den Nachbarn aus?'],
+['Wofür stellst du dir einen Wecker?','Wofür wärst du bereit, früh aufzustehen?'],
+['Was machst du, wenn du im Zug Langeweile hast?','Was machst du, wenn du nicht einschlafen kannst?'],
+['Was liegt bei dir neben dem Bett?','Was liegt bei dir auf dem Sofa?']],
+Essen:[
+['Was bestellst du nach einer langen Partynacht?','Was bestellst du für einen Filmabend?'],
+['Was gehört für dich unbedingt auf eine Pizza?','Was gehört für dich unbedingt in ein Sandwich?'],
+['Was würdest du zu einem Picknick mitbringen?','Was würdest du für eine lange Zugfahrt einpacken?'],
+['Was isst du gerne direkt aus der Packung?','Was naschst du heimlich in der Küche?'],
+['Was trinkst du beim Sonntagsbrunch?','Was bestellst du in einem Strassencafé?'],
+['Was kochst du beim ersten Date?','Was kochst du, wenn deine Eltern zu Besuch kommen?'],
+['Was darf beim Frühstück im Hotel nie fehlen?','Was kaufst du am Sonntag beim Bäcker?'],
+['Was schmeckt mit Käse besser?','Was schmeckt mit Knoblauch besser?']],
+Reisen:[
+['In welcher Stadt würdest du gern ein Jahr wohnen?','In welcher Stadt würdest du gern Silvester feiern?'],
+['Was kaufst du am Flughafen?','Was kaufst du an einer Raststätte?'],
+['Was würdest du am Strand ungern verlieren?','Was würdest du im Hotelzimmer ungern vergessen?'],
+['Was nervt dich auf einem langen Flug?','Was nervt dich bei einer langen Busfahrt?'],
+['Was fotografierst du im Urlaub am häufigsten?','Was würdest du auf eine Postkarte drucken?'],
+['Wohin würdest du für deine Flitterwochen reisen?','Wohin würdest du mit deinen besten Freunden reisen?'],
+['Was muss ein gutes Hotel haben?','Was muss eine gute Ferienwohnung haben?'],
+['Was machst du bei Regen im Urlaub?','Was machst du am letzten Ferientag?']],
+Zahlen:[
+['Wie viele Minuten brauchst du morgens im Bad?','Wie viele Minuten brauchst du für ein schnelles Abendessen?'],
+['Wie viele Franken würdest du für einen Burger bezahlen?','Wie viele Franken würdest du für einen Kinobesuch bezahlen?'],
+['Wie viele Tage dauert dein idealer Urlaub?','Wie viele Tage würdest du ohne Handy aushalten?'],
+['Wie viele Personen würdest du zum Geburtstag einladen?','Wie viele Personen passen an deinen Esstisch?'],
+['Wie viele Stunden schläfst du am Wochenende pro Nacht?','Wie viele Stunden würdest du für die perfekte Reise im Auto sitzen?'],
+['Wie viele Paar Schuhe besitzt du?','Wie viele T-Shirts besitzt du?'],
+['Wie viele Minuten früher bist du am Bahnhof?','Wie viele Minuten zu spät darf ein Date kommen?'],
+['Wie viele Stücke Pizza schaffst du?','Wie viele Kugeln Glace schaffst du?']],
+Runde:[
+['Wer hier würde eine Weltreise spontan buchen?','Wer hier würde spontan auswandern?'],
+['Wer hier würde in einer Quizshow gewinnen?','Wer hier hat das beste Gedächtnis?'],
+['Wer hier könnte am besten ein Geheimnis bewahren?','Wer hier wäre am besten im Pokern?'],
+['Wer hier würde auf einer einsamen Insel am längsten überleben?','Wer hier könnte am besten ohne Internet leben?'],
+['Wer hier würde eine Überraschungsparty organisieren?','Wer hier würde die nächste Gruppenreise planen?'],
+['Wer hier würde am ehesten einen Podcast starten?','Wer hier könnte eine Talkshow moderieren?'],
+['Wer hier würde beim Karaoke zuerst singen?','Wer hier würde als Erstes auf die Tanzfläche gehen?'],
+['Wer hier würde sich im Wald verlaufen?','Wer hier würde am Flughafen das falsche Gate erwischen?']]}
+let answers,other,remaining=[]
+let n=5,names=[],category='Zufall',players,randomCount=false,fixedCount=1,count,spies,chosen,word,topic,i,votes,previous
+const pick=a=>a[Math.floor(Math.random()*a.length)]
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const go=(label,action)=>'<button class="go" onclick="'+action+'">'+label+'</button>'
+function maxImposters(){return Math.floor(n/2)}
+function setup(delta=0){
+ document.querySelectorAll('.grid input').forEach((el,j)=>names[j]=el.value)
+ n+=delta
+ const limit=maxImposters()
+ fixedCount=Math.min(fixedCount,limit)
+ game.innerHTML='<div class="row"><strong>Mitspieler</strong><button aria-label="Entfernen" onclick="setup(-1)" '+(n<=3?'disabled':'')+'>−</button>'+n+'<button aria-label="Hinzufügen" onclick="setup(1)" '+(n>=12?'disabled':'')+'>+</button></div><div class="grid">'+Array.from({length:n},(_,j)=>'<input maxlength="20" aria-label="Spieler '+(j+1)+'" placeholder="Spieler '+(j+1)+'" value="'+safe(names[j]||'')+'">').join('')+'</div><div class="row"><strong>Imposter</strong><button aria-label="Weniger Imposter" onclick="fixedCount--;setup()" '+(randomCount||fixedCount===1?'disabled':'')+'>−</button>'+(randomCount?'?':fixedCount)+'<button aria-label="Mehr Imposter" onclick="fixedCount++;setup()" '+(randomCount||fixedCount>=limit?'disabled':'')+'>+</button></div><button class="vote" aria-pressed="'+randomCount+'" onclick="randomCount=!randomCount;setup()">Zufällig</button><p style="font-size:14px;text-align:left">'+(randomCount?'Jede Runde neu ausgelost. ':'')+'Maximal '+limit+' von '+n+' Spielern (bis zu 50 %).</p><strong>Kategorie</strong><select aria-label="Kategorie" onchange="category=this.value">'+['Zufall',...Object.keys(questions)].map(c=>'<option '+(category===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'+go('Spiel starten　→','start()')
+}
+function start(){
+ names=Array.from(document.querySelectorAll('.grid input'),e=>e.value.trim())
+ players=names.map((s,j)=>safe(s||'Spieler '+(j+1)))
+ if(new Set(players.map(s=>s.toLowerCase())).size<n)return alert('Bitte verwendet unterschiedliche Namen.')
+ round()
+}
+function round(){
+ count=randomCount?1+Math.floor(Math.random()*maxImposters()):fixedCount
+ topic=category==='Zufall'?pick(Object.keys(questions)):category
+ if(!remaining.some(pair=>questions[topic].includes(pair))){
+   remaining.push(...questions[topic].filter(pair=>pair!==previous))
+ }
+ previous=pick(remaining.filter(pair=>questions[topic].includes(pair)))
+ remaining.splice(remaining.indexOf(previous),1)
+ ;[word,other]=Math.random()<.5?previous:[...previous].reverse()
+ answers=[]
+ const pool=players.map((_,j)=>j)
+ spies=new Set()
+ while(spies.size<count)spies.add(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+ i=0;votes=Array(n).fill(0);pass(false)
+}
+function screen(html){game.innerHTML=html+'<button class="ghost" onclick="if(confirm(\'Runde beenden?\'))setup()">Runde beenden</button>';window.scrollTo(0,0)}
+function pass(v){
+ chosen=new Set()
+ screen('<small>'+(v?'ABSTIMMUNG':'FRAGEN')+' · '+(i+1)+' / '+n+'</small><p>Handy an</p><h2>'+players[i]+'</h2><p>Nur du darfst jetzt schauen.</p>'+go(v?'Abstimmen':'Frage ansehen',v?'ballot()':'reveal()'))
+}
+function reveal(){
+ screen('<small>DEINE FRAGE</small><h2>'+(spies.has(i)?other:word)+'</h2><input id="answer" autocomplete="off" maxlength="100" placeholder="Deine kurze Antwort" aria-label="Antwort" oninput="game.querySelector(&quot;.go&quot;).disabled=!this.value.trim()"><button class="go" disabled onclick="saveAnswer()">Antwort verdeckt abgeben</button>')
+}
+function saveAnswer(){
+ const value=document.getElementById('answer').value.trim()
+ if(!value)return
+ answers.push(safe(value))
+ if(++i<n)return pass(false)
+ i=0
+ screen('<h2>Alle Antworten sind da!</h2><p>Jetzt dürfen alle zuschauen.</p>'+go('Hauptfrage aufdecken','discussion()'))
+}
+function discussion(){
+ screen('<small>HAUPTFRAGE</small><h2>'+word+'</h2>'+players.map((p,j)=>'<div class="answer"><b>'+p+'</b><br>'+answers[j]+'</div>').join('')+'<p><b>'+pick(players)+'</b> beginnt. Verteidigt reihum eure Antworten. Fragt nach, wenn eine Erklärung unglaubwürdig klingt.</p>'+go('Zur Abstimmung','pass(true)'))
+}
+function ballot(){
+ screen('<small>'+players[i]+'</small><h2>Wer hatte die andere Frage?</h2><p>Wähle '+count+' '+(count===1?'Person':'Personen')+' aus.</p>'+players.map((p,j)=>j===i?'':'<button class="vote" aria-pressed="false" onclick="toggleVote(this,'+j+')">'+p+'</button>').join('')+'<button class="go" disabled onclick="vote()">Stimme abgeben</button>')
+}
+function toggleVote(button,j){
+ if(chosen.has(j))chosen.delete(j)
+ else if(chosen.size<count)chosen.add(j)
+ button.setAttribute('aria-pressed',chosen.has(j))
+ game.querySelector('.go').disabled=chosen.size!==count
+}
+function vote(){
+ for(const j of chosen)votes[j]++
+ if(++i<n)return pass(true)
+ screen('<h2>Alle haben gewählt</h2><p>Zeigt das Handy jetzt der ganzen Gruppe.</p>'+go('Auflösen','result()'))
+}
+function result(){
+ const lowest=Math.min(...votes.filter((_,j)=>spies.has(j)))
+ const highest=Math.max(...votes.filter((_,j)=>!spies.has(j)))
+ const winner=lowest>highest?'Die Gruppe gewinnt!':count===1?'Der Imposter gewinnt!':'Die Imposter gewinnen!'
+ game.innerHTML='<small>AUFLÖSUNG</small><h2>'+winner+'</h2><p>'+(lowest===highest?'Gleichstand! ':'')+(count===1?'Der Imposter war':'Die Imposter waren')+' <b>'+[...spies].map(j=>players[j]).join(', ')+'</b>.<br></p><small>HAUPTFRAGE</small><p>'+word+'</p><small>IMPOSTER-FRAGE</small><p>'+other+'</p>'+players.map((p,j)=>'<div class="row" style="overflow-wrap:anywhere;padding:5px"><span>'+p+' · '+answers[j]+'</span><b>'+votes[j]+'</b></div>').join('')+go('Noch eine Runde','round()')+'<button class="ghost" onclick="setup()">Einstellungen ändern</button>'
+}
+setup()
+</script></html>
