@@ -11,50 +11,50 @@
 <script>
 const questions={
 Alltag:[
-['Was vergisst du oft beim Verlassen der Wohnung?','Was suchst du morgens am längsten?'],
-['Was machst du zuerst nach dem Aufstehen?','Was machst du zuletzt vor dem Schlafengehen?'],
-['Was schiebst du am Wochenende gerne auf?','Was erledigst du kurz bevor Besuch kommt?'],
-['Was würdest du bei einem Stromausfall zuerst holen?','Was würdest du für eine Nacht im Zelt einpacken?'],
-['Was kaufst du oft, obwohl du es schon hast?','Was leihst du dir am ehesten bei den Nachbarn aus?'],
-['Wofür stellst du dir einen Wecker?','Wofür wärst du bereit, früh aufzustehen?'],
-['Was machst du, wenn du im Zug Langeweile hast?','Was machst du, wenn du nicht einschlafen kannst?'],
-['Was liegt bei dir neben dem Bett?','Was liegt bei dir auf dem Sofa?']],
+["Was machst du morgens als Erstes, wenn du frei hast?", "Was machst du morgens als Erstes, wenn du später als sonst aufwachst?"],
+["Was kontrollierst du vor dem Verlassen der Wohnung?", "Was kontrollierst du, bevor du für ein Wochenende wegfährst?"],
+["Was räumst du vor spontanem Besuch zuerst auf?", "Was räumst du zuerst auf, wenn du nur fünf Minuten Zeit hast?"],
+["Was benutzt du am Handy am häufigsten im Zug?", "Was benutzt du am Handy am häufigsten im Wartezimmer?"],
+["Was kaufst du gerne auf Vorrat?", "Was kaufst du gerne in einer Grosspackung?"],
+["Was machst du nach einem anstrengenden Arbeitstag zur Entspannung?", "Was machst du an einem ruhigen Sonntagabend zur Entspannung?"],
+["Was würdest du zu Hause gerne automatisieren?", "Welche Hausarbeit würdest du am liebsten abgeben?"],
+["Was liegt bei dir meistens auf dem Nachttisch?", "Was möchtest du vom Bett aus griffbereit haben?"]],
 Essen:[
-['Was bestellst du nach einer langen Partynacht?','Was bestellst du für einen Filmabend?'],
-['Was gehört für dich unbedingt auf eine Pizza?','Was gehört für dich unbedingt in ein Sandwich?'],
-['Was würdest du zu einem Picknick mitbringen?','Was würdest du für eine lange Zugfahrt einpacken?'],
-['Was isst du gerne direkt aus der Packung?','Was naschst du heimlich in der Küche?'],
-['Was trinkst du beim Sonntagsbrunch?','Was bestellst du in einem Strassencafé?'],
-['Was kochst du beim ersten Date?','Was kochst du, wenn deine Eltern zu Besuch kommen?'],
-['Was darf beim Frühstück im Hotel nie fehlen?','Was kaufst du am Sonntag beim Bäcker?'],
-['Was schmeckt mit Käse besser?','Was schmeckt mit Knoblauch besser?']],
+["Was bestellst du für einen gemütlichen Abend mit Freunden?", "Was bestellst du für einen Filmabend zu zweit?"],
+["Welchen Belag wählst du für eine selbst gemachte Pizza?", "Welchen Belag wählst du für eine Pizza beim Italiener?"],
+["Welchen Snack nimmst du auf eine längere Zugfahrt mit?", "Welchen Snack nimmst du auf eine längere Autofahrt mit?"],
+["Was isst du gerne kurz vor dem Schlafengehen?", "Was isst du gerne spätabends auf dem Sofa?"],
+["Was trinkst du zum Frühstück im Hotel?", "Was trinkst du zum Sonntagsfrühstück zu Hause?"],
+["Was kochst du für Freunde, wenn es sicher gelingen soll?", "Was kochst du für Gäste, wenn du wenig Stress willst?"],
+["Was holst du beim Bäcker für ein spätes Frühstück?", "Was holst du beim Bäcker für einen Brunch mit Freunden?"],
+["Was bestellst du im Restaurant als Dessert?", "Welches Dessert würdest du bei einer Hochzeit wählen?"]],
 Reisen:[
-['In welcher Stadt würdest du gern ein Jahr wohnen?','In welcher Stadt würdest du gern Silvester feiern?'],
-['Was kaufst du am Flughafen?','Was kaufst du an einer Raststätte?'],
-['Was würdest du am Strand ungern verlieren?','Was würdest du im Hotelzimmer ungern vergessen?'],
-['Was nervt dich auf einem langen Flug?','Was nervt dich bei einer langen Busfahrt?'],
-['Was fotografierst du im Urlaub am häufigsten?','Was würdest du auf eine Postkarte drucken?'],
-['Wohin würdest du für deine Flitterwochen reisen?','Wohin würdest du mit deinen besten Freunden reisen?'],
-['Was muss ein gutes Hotel haben?','Was muss eine gute Ferienwohnung haben?'],
-['Was machst du bei Regen im Urlaub?','Was machst du am letzten Ferientag?']],
+["In welcher Stadt würdest du gerne ein langes Wochenende verbringen?", "In welcher Stadt würdest du gerne deinen Geburtstag feiern?"],
+["Was kaufst du vor dem Abflug am Flughafen?", "Was kaufst du kurz vor einer langen Zugfahrt am Bahnhof?"],
+["Was packst du für einen Tag am Meer ein?", "Was packst du für einen Nachmittag am Badesee ein?"],
+["Was nervt dich auf einem Nachtflug?", "Was nervt dich auf einem Langstreckenflug?"],
+["Was fotografierst du in einer fremden Stadt zuerst?", "Was fotografierst du auf einem Stadtspaziergang am liebsten?"],
+["In welches Land würdest du mit deinen besten Freunden reisen?", "In welches Land würdest du mit deiner Familie reisen?"],
+["Was ist dir bei einem Hotel für eine Woche wichtig?", "Was ist dir bei einem Hotel für ein verlängertes Wochenende wichtig?"],
+["Was machst du bei Regen in einer fremden Stadt?", "Was machst du bei grosser Hitze in einer fremden Stadt?"]],
 Zahlen:[
-['Wie viele Minuten brauchst du morgens im Bad?','Wie viele Minuten brauchst du für ein schnelles Abendessen?'],
-['Wie viele Franken würdest du für einen Burger bezahlen?','Wie viele Franken würdest du für einen Kinobesuch bezahlen?'],
-['Wie viele Tage dauert dein idealer Urlaub?','Wie viele Tage würdest du ohne Handy aushalten?'],
-['Wie viele Personen würdest du zum Geburtstag einladen?','Wie viele Personen passen an deinen Esstisch?'],
-['Wie viele Stunden schläfst du am Wochenende pro Nacht?','Wie viele Stunden würdest du für die perfekte Reise im Auto sitzen?'],
-['Wie viele Paar Schuhe besitzt du?','Wie viele T-Shirts besitzt du?'],
-['Wie viele Minuten früher bist du am Bahnhof?','Wie viele Minuten zu spät darf ein Date kommen?'],
-['Wie viele Stücke Pizza schaffst du?','Wie viele Kugeln Glace schaffst du?']],
+["Wie viele Minuten brauchst du morgens im Bad?", "Wie viele Minuten brauchst du im Bad, bevor du abends ausgehst?"],
+["Wie viele Franken würdest du für eine richtig gute Pizza bezahlen?", "Wie viele Franken würdest du für einen richtig guten Burger mit Pommes bezahlen?"],
+["Wie viele Tage würdest du für Strandferien einplanen?", "Wie viele Tage würdest du für eine Rundreise einplanen?"],
+["Wie viele Leute würdest du zum Geburtstagsessen einladen?", "Wie viele Leute würdest du zu einem Grillabend einladen?"],
+["Wie viele Stunden Schlaf brauchst du, um fit zu sein?", "Wie viele Stunden schläfst du ohne Wecker?"],
+["Wie viele Minuten würdest du für einen Tisch im Lieblingsrestaurant warten?", "Wie viele Minuten würdest du für einen Tisch in einem angesagten neuen Restaurant warten?"],
+["Wie viele Minuten vor Abfahrt bist du bei einer längeren Zugreise am Bahnhof?", "Wie viele Minuten vor Beginn bist du bei einem Kinofilm im Kino?"],
+["Wie viele Kugeln Glace bestellst du an einem heissen Tag?", "Wie viele Kugeln Glace bestellst du, wenn jemand anderes bezahlt?"]],
 Runde:[
-['Wer hier würde eine Weltreise spontan buchen?','Wer hier würde spontan auswandern?'],
-['Wer hier würde in einer Quizshow gewinnen?','Wer hier hat das beste Gedächtnis?'],
-['Wer hier könnte am besten ein Geheimnis bewahren?','Wer hier wäre am besten im Pokern?'],
-['Wer hier würde auf einer einsamen Insel am längsten überleben?','Wer hier könnte am besten ohne Internet leben?'],
-['Wer hier würde eine Überraschungsparty organisieren?','Wer hier würde die nächste Gruppenreise planen?'],
-['Wer hier würde am ehesten einen Podcast starten?','Wer hier könnte eine Talkshow moderieren?'],
-['Wer hier würde beim Karaoke zuerst singen?','Wer hier würde als Erstes auf die Tanzfläche gehen?'],
-['Wer hier würde sich im Wald verlaufen?','Wer hier würde am Flughafen das falsche Gate erwischen?']]}
+["Wer hier würde spontan einen Flug buchen?", "Wer hier würde spontan zu einem Roadtrip aufbrechen?"],
+["Wer hier wäre bei einem Pubquiz am wertvollsten?", "Wen würdest du hier als Telefonjoker bei einer Quizshow wählen?"],
+["Wer hier kann am besten bluffen?", "Wer hier kann beim Lügen am besten ernst bleiben?"],
+["Wer hier könnte am ehesten eine Woche im Wald überleben?", "Wer hier wäre die beste Begleitung auf einer einsamen Insel?"],
+["Wer hier würde die nächste Gruppenreise planen?", "Wer hier würde ein gemeinsames Ferienhaus organisieren?"],
+["Wer hier könnte einen guten Podcast moderieren?", "Wer hier könnte eine gute Radiosendung moderieren?"],
+["Wer hier würde beim Karaoke zuerst singen?", "Wer hier würde auf einer Party zuerst zum Mikrofon greifen?"],
+["Wer hier würde im Urlaub den Zug verpassen?", "Wer hier würde im Urlaub zu spät zum Boarding kommen?"]]}
 let answers,other,remaining=[]
 let n=5,names=[],category='Zufall',players,randomCount=false,fixedCount=1,count,spies,chosen,word,topic,i,votes,previous
 const pick=a=>a[Math.floor(Math.random()*a.length)]
@@ -95,10 +95,17 @@ function pass(v){
  screen('<small>'+(v?'ABSTIMMUNG':'FRAGEN')+' · '+(i+1)+' / '+n+'</small><p>Handy an</p><h2>'+players[i]+'</h2><p>Nur du darfst jetzt schauen.</p>'+go(v?'Abstimmen':'Frage ansehen',v?'ballot()':'reveal()'))
 }
 function reveal(){
- screen('<small>DEINE FRAGE</small><h2>'+(spies.has(i)?other:word)+'</h2><input id="answer" autocomplete="off" maxlength="100" placeholder="Deine kurze Antwort" aria-label="Antwort" oninput="game.querySelector(&quot;.go&quot;).disabled=!this.value.trim()"><button class="go" disabled onclick="saveAnswer()">Antwort verdeckt abgeben</button>')
+ screen('<small>DEINE FRAGE</small><h2>'+(spies.has(i)?other:word)+'</h2><p>'+(topic==='Zahlen'?'Nur die Zahl, ohne Einheit.':topic==='Runde'?'Nur einen Namen aus der Runde.':'Ein Stichwort genügt. Lass die Begründung weg.')+'</p><input id="answer" autocomplete="off" maxlength="100" placeholder="Kurze Antwort" aria-label="Antwort" oninput="game.querySelector(&quot;.go&quot;).disabled=!this.value.trim()"><button class="go" disabled onclick="saveAnswer()">Antwort verdeckt abgeben</button>')
 }
 function saveAnswer(){
- const value=document.getElementById('answer').value.trim()
+ const input=document.getElementById('answer')
+ const value=input.value.trim()
+ if(topic==='Zahlen'&&!/^[0-9]+([.,][0-9]+)?$/.test(value)){
+   input.setCustomValidity('Bitte gib nur eine Zahl ein.')
+   input.reportValidity()
+   input.oninput=()=>{input.setCustomValidity('');game.querySelector('.go').disabled=!input.value.trim()}
+   return
+ }
  if(!value)return
  answers.push(safe(value))
  if(++i<n)return pass(false)
