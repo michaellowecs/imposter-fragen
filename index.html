@@ -73,27 +73,6 @@ Reisen:[
 ["Welches Land würdest du wegen des Essens besuchen?", "In welchem Land würdest du gerne einen Kochkurs machen?"],
 ["Was würdest du in einer fremden Stadt zuerst auf der Karte suchen?", "Was sollte in Gehdistanz zu deinem Hotel liegen?"],
 ["Was würdest du auf einer Berghütte bestellen?", "Was würdest du nach einem kalten Tag im Schnee essen?"]],
-Zahlen:[
-["Wie viele Minuten brauchst du morgens im Bad?", "Wie viele Minuten brauchst du im Bad, bevor du abends ausgehst?"],
-["Wie viele Franken würdest du für eine richtig gute Pizza bezahlen?", "Wie viele Franken würdest du für einen richtig guten Burger mit Pommes bezahlen?"],
-["Wie viele Tage würdest du für Strandferien einplanen?", "Wie viele Tage würdest du für eine Rundreise einplanen?"],
-["Wie viele Leute würdest du zum Geburtstagsessen einladen?", "Wie viele Leute würdest du zu einem Grillabend einladen?"],
-["Wie viele Stunden Schlaf brauchst du, um fit zu sein?", "Wie viele Stunden schläfst du ohne Wecker?"],
-["Wie viele Minuten würdest du für einen Tisch im Lieblingsrestaurant warten?", "Wie viele Minuten würdest du für einen Tisch in einem angesagten neuen Restaurant warten?"],
-["Wie viele Minuten vor Abfahrt bist du bei einer längeren Zugreise am Bahnhof?", "Wie viele Minuten vor Beginn bist du bei einem Kinofilm im Kino?"],
-["Wie viele Kugeln Glace bestellst du an einem heissen Tag?", "Wie viele Kugeln Glace bestellst du, wenn jemand anderes bezahlt?"],
-["Wie viele Minuten brauchst du vom Weckerklingeln bis zur Haustür?", "Wie viele Minuten brauchst du, um dich für ein Date fertig zu machen?"],
-["Wie viele Franken gibst du für ein Geburtstagsgeschenk für gute Freunde aus?", "Wie viele Franken würdest du für ein gemeinsames Abendessen pro Person ausgeben?"],
-["Wie viele Tage könntest du ohne Handy auskommen?", "Wie viele Tage würdest du alleine in einer Berghütte verbringen?"],
-["Wie viele Minuten wartest du auf ein verspätetes Date?", "Wie viele Minuten wartest du auf einen Freund, der nicht ans Telefon geht?"],
-["Wie viele Fotos machst du an einem Urlaubstag?", "Wie viele Fotos brauchst du für ein gutes Gruppenbild?"],
-["Wie viele Leute würdest du um Mitternacht noch anrufen?", "Wie vielen Leuten würdest du deinen Wohnungsschlüssel anvertrauen?"],
-["Wie viele Kilometer würdest du für einen schönen Aussichtspunkt wandern?", "Wie viele Kilometer würdest du nach dem letzten Bus nach Hause laufen?"],
-["Wie viele Minuten dauert deine ideale Mittagspause?", "Wie viele Minuten dauert dein idealer Mittagsschlaf?"],
-["Wie viele Franken würdest du für ein Konzert deiner Lieblingsband zahlen?", "Wie viele Franken würdest du für eine Nacht im Wellnesshotel zahlen?"],
-["Wie viele Stunden im Zug sind für einen Wochenendtrip noch okay?", "Wie viele Stunden würdest du für einen Freizeitpark im Auto sitzen?"],
-["Wie viele Tage vorher packst du für die Ferien?", "Wie viele Tage vor einem Geburtstag kaufst du das Geschenk?"],
-["Wie viele Stücke Pizza isst du an einem normalen Abend?", "Wie viele Stücke Pizza isst du, wenn du das Mittagessen ausgelassen hast?"]],
 Runde:[
 ["Wer hier würde spontan einen Flug buchen?", "Wer hier würde spontan zu einem Roadtrip aufbrechen?"],
 ["Wer hier wäre bei einem Pubquiz am wertvollsten?", "Wen würdest du hier als Telefonjoker bei einer Quizshow wählen?"],
@@ -155,17 +134,11 @@ function pass(v){
  screen('<small>'+(v?'ABSTIMMUNG':'FRAGEN')+' · '+(i+1)+' / '+n+'</small><p>Handy an</p><h2>'+players[i]+'</h2><p>Nur du darfst jetzt schauen.</p>'+go(v?'Abstimmen':'Frage ansehen',v?'ballot()':'reveal()'))
 }
 function reveal(){
- screen('<small>DEINE FRAGE</small><h2>'+(spies.has(i)?other:word)+'</h2><p>'+(topic==='Zahlen'?'Nur die Zahl, ohne Einheit.':topic==='Runde'?'Nur einen Namen aus der Runde.':'Ein Stichwort genügt. Lass die Begründung weg.')+'</p><input id="answer" autocomplete="off" maxlength="100" placeholder="Kurze Antwort" aria-label="Antwort" oninput="game.querySelector(&quot;.go&quot;).disabled=!this.value.trim()"><button class="go" disabled onclick="saveAnswer()">Antwort verdeckt abgeben</button>')
+ screen('<small>DEINE FRAGE</small><h2>'+(spies.has(i)?other:word)+'</h2><p>'+(topic==='Runde'?'Nur einen Namen aus der Runde.':'Ein Stichwort genügt. Lass die Begründung weg.')+'</p><input id="answer" autocomplete="off" maxlength="100" placeholder="Kurze Antwort" aria-label="Antwort" oninput="game.querySelector(&quot;.go&quot;).disabled=!this.value.trim()"><button class="go" disabled onclick="saveAnswer()">Antwort verdeckt abgeben</button>')
 }
 function saveAnswer(){
  const input=document.getElementById('answer')
  const value=input.value.trim()
- if(topic==='Zahlen'&&!/^[0-9]+([.,][0-9]+)?$/.test(value)){
-   input.setCustomValidity('Bitte gib nur eine Zahl ein.')
-   input.reportValidity()
-   input.oninput=()=>{input.setCustomValidity('');game.querySelector('.go').disabled=!input.value.trim()}
-   return
- }
  if(!value)return
  answers.push(safe(value))
  if(++i<n)return pass(false)
